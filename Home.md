@@ -44,7 +44,7 @@ ProseMaker transforms the source document by substituting placeholders with data
 Placeholder substitution
 ------------------------
 
-=== Simple substitution
+### Simple substitution
 
 A ProseMaker source document includes placeholders wrapped in two sets of  braces or curly brackets, e.g. "This sentence includes a {{placeholder}}."  If the data supplied to ProseMaker includes a data item named placeholder, the curly brackets and the word 'placeholder' will all be replaced with the value of that data item.  If there is no data item named placeholder, no substitution will be made, and the curly brackets and (nonexistent) data item name will show up in the output document.
 
@@ -100,11 +100,11 @@ If you ask for a transformation that ProseMaker doesn’t recognise, the entire 
 
 The transformations available in ProseMaker are listed below.
 
-==== Absolute value
+#### Absolute value
 
 {{placeholder, absolute}} will be replaced with the absolute value of placeholder.  If placeholder is non-numeric, no replacement will occur.
 
-==== Rounding
+#### Rounding
 
 {{placeholder, round}}
 {{placeholder, round 0.1}}
@@ -116,7 +116,7 @@ If placeholder is numeric, these will be replaced with the value of placeholder,
 These transformations allow rounding up and down; roundup rounds away from zero, so negative numbers round “up” to a number with a larger absolute value; conversely rounddown rounds toward 0, so negative numbers round “down” to a number with a smaller absolute value.
 If placeholder is non-numeric, no replacement will occur.
 
-==== Pluralisation
+#### Pluralisation
 
 {{placeholder, plural}}
 {{placeholder, plural en}}
@@ -125,7 +125,7 @@ Make correct pluralisation easier.  The value if placeholder must be numeric for
 You can add an option to change the plural ‘s’ to something else, e.g. You own {{oxen_count}} ox{{oxen_count, plural en}}.
 You can also add a second option to change the output in the singular case, for example octop{{cephalopod_count, plural i us}}.  Your source document might be more readable if you use this two-option version to supply singular and plural versions of the whole word, for example {{oxen_count}} {{oxen_count, plural oxen ox}}.
 
-==== Direction of change
+#### Direction of change
 
 {{placeholder, change}}
 {{placeholder, change gain}}
@@ -136,6 +136,7 @@ Make describing changes easier.  The value if placeholder must be numeric for ch
 
 You can add up to three options to change the words used to something else.  The first option overrides the increase output; a second option will override the decrease output; and a third option will override the no-change output.  E.g. This player is a {{avg_score_with - avg_score_without, change valuable tolerated accepted}} member of the team.
 
+```
 Chaining transformations
 Listing multiple transformations works the way you expect.  The transformations are applied left to right, each transforming the result of the previous.
 For example, the source document:
