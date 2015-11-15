@@ -23,9 +23,13 @@ In this source document you can see [[conditions]] and {{placeholders}}:
 > If caught, a zombie bite can lead to conversion in as little as {{incubation}} day{{incubation, plural}}.
 
 That source document will produce different results based on the data supplied.  The table below shows possible data sets and the corresponding output documents.
-
-| Data | Result |
-| zdensity = 10<br>zspeed = 7<br>incubation = 1 | In your local area you can expect 10 zombies per square kilometre.  In a straight-line pursuit you will need to run, and you must always anticipate dead ends and zombie ambushes.<br>If caught, a zombie bite can lead to conversion in as little as 1 day. |
++----------------+--------+
+| Data           | Result |
++================+========+
+| zdensity = 10  | In your local area you can expect 10 zombies per square kilometre.  In a straight-line pursuit you will need to run, and you must always anticipate dead ends and zombie ambushes. |
+| zspeed = 7     | If caught, a zombie bite can lead to conversion in as little as 1 day. |
+| incubation = 1 |  |
++----------------+--+
 
 
 
