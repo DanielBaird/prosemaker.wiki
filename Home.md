@@ -18,9 +18,9 @@ for different cities, by supplying ProseMaker with each city’s rainfall data.
 
 In this source document you can see \[\[conditions]] and {{placeholders}}:
 
-> In your local area you can expect \[\[zdensity < 2]]very few zombies\[\[zdensity >= 2]]{{zdensity}} zombies per square kilometre\[\[always]].  In a straight-line pursuit you \[\[zspeed > 4]]will need to run, and\[\[zspeed <= 4]] can escape at a walking pace, although\[\[always]] you must always anticipate dead ends and zombie ambushes.
+> `In your local area you can expect \[\[zdensity < 2]]very few zombies\[\[zdensity >= 2]]{{zdensity}} zombies per square kilometre\[\[always]].  In a straight-line pursuit you \[\[zspeed > 4]]will need to run, and\[\[zspeed <= 4]] can escape at a walking pace, although\[\[always]] you must always anticipate dead ends and zombie ambushes.`
 
-> If caught, a zombie bite can lead to conversion in as little as {{incubation}} day{{incubation, plural}}.
+> `If caught, a zombie bite can lead to conversion in as little as {{incubation}} day{{incubation, plural}}.`
 
 That source document will produce different results based on the data supplied.  The table below shows possible data sets and the corresponding output documents.
 
