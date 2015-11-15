@@ -22,6 +22,7 @@ In this source document you can see \[\[conditions]] and {{placeholders}}:
 
 That source document will produce different results based on the data supplied.  The table below shows possible data sets and the corresponding output documents.
 
+--------
 ```
 zdensity   = 10
 zspeed     =  7
@@ -29,7 +30,7 @@ incubation =  1
 ```
 > In your local area you can expect 10 zombies per square kilometre.  In a straight-line pursuit you will need to run, and you must always anticipate dead ends and zombie ambushes.
 > If caught, a zombie bite can lead to conversion in as little as 1 day.
-
+--------
 ```
 zdensity   = 1.2
 zspeed     = 3
@@ -37,6 +38,7 @@ incubation = 6
 ```
 > In your local area you can expect very few zombies.  In a straight-line pursuit you can escape at a walking pace, although you must always anticipate dead ends and zombie ambushes.
 > If caught, a zombie bite can lead to conversion in as little as 10 days.
+--------
 
 ProseMaker transforms the source document by substituting placeholders with data values, and by including and excluding parts of the document according to specified conditions.  Each of these transformations are described in following sections.
 
@@ -51,7 +53,7 @@ A ProseMaker source document includes placeholders wrapped in two sets of  brace
 Substitution only occurs when the name matches exactly.  If your source document includes {{placeholder}}, and your data is a single data item named place, no substitution will be made.
 
 Some examples:
-
+--------
 > This sentence has a {{placeholder}}.
 
 ```
@@ -59,7 +61,7 @@ placeholder = word
 ```
 
 > This sentence has a word.
-
+--------
 > This sentence has a {{thingy}}holder.
 
 ```
@@ -67,7 +69,7 @@ thingy = place
 ```
 
 > This sentence has a placeholder.
-
+--------
 > Unmatched {{placeholder}}s stay.
 
 ```
@@ -75,6 +77,7 @@ thingy = place
 ```
 
 > Unmatched {{placeholder}}s stay.
+--------
 
 ### Multiple round substitutions
 
