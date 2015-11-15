@@ -30,6 +30,7 @@ incubation =  1
 ```
 > In your local area you can expect 10 zombies per square kilometre.  In a straight-line pursuit you will need to run, and you must always anticipate dead ends and zombie ambushes.
 > If caught, a zombie bite can lead to conversion in as little as 1 day.
+
 ___________________
 ```
 zdensity   = 1.2
@@ -38,6 +39,7 @@ incubation = 6
 ```
 > In your local area you can expect very few zombies.  In a straight-line pursuit you can escape at a walking pace, although you must always anticipate dead ends and zombie ambushes.
 > If caught, a zombie bite can lead to conversion in as little as 10 days.
+
 ___________________
 
 ProseMaker transforms the source document by substituting placeholders with data values, and by including and excluding parts of the document according to specified conditions.  Each of these transformations are described in following sections.
@@ -61,6 +63,7 @@ placeholder = word
 ```
 
 > This sentence has a word.
+
 ___________________
 > This sentence has a {{thingy}}holder.
 
@@ -69,6 +72,7 @@ thingy = place
 ```
 
 > This sentence has a placeholder.
+
 ___________________
 > Unmatched {{placeholder}}s stay.
 
@@ -77,6 +81,7 @@ thingy = place
 ```
 
 > Unmatched {{placeholder}}s stay.
+
 ___________________
 
 ### Multiple round substitutions
