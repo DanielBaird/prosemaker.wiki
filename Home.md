@@ -53,24 +53,30 @@ Substitution only occurs when the name matches exactly.  If your source document
 Some examples:
 
 > This sentence has a {{placeholder}}.
+
 ```
 placeholder = word
 ```
+
 > This sentence has a word.
 
 > This sentence has a {{thingy}}holder.
+
 ```
 thingy = place
 ```
+
 > This sentence has a placeholder.
 
 > Unmatched {{placeholder}}s stay.
+
 ```
 thingy = place
 ```
+
 > Unmatched {{placeholder}}s stay.
 
-=== Multiple round substitutions
+### Multiple round substitutions
 
 You can put placeholders inside other placeholder names, so substituting a value can create another valid substitution.  ProseMaker will keep making substitutions until there are no data names that match.  This can let you pick a data item to use based on the value of another data item; for example, if your source document includes:
 
@@ -92,7 +98,7 @@ ProseMaker will replace {{daytype}}, which means the document will contain {{ala
 
 If you change the value of your daytype data item to weekend, you'll get "9am" in the result.
 
-=== Substituting with transformations
+### Substituting with transformations
 
 Normally a placeholder will drop exactly the value of the data item into your output document.  Transformations let you change what the placeholder produces, for example by rounding off a number.  Transformations are listed after the data item name with a comma between, like this: {{data_item, transformation}}.  Some transformations are configurable, and your configuration comes after the name of the transformation.  For example you can turn some number of days into a round number of weeks with {{days, roundup 7}}, which will round days upwards to the next multiple of 7.
 
