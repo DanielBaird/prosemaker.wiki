@@ -1,5 +1,3 @@
-testing md
-
 ProseMaker
 ==========
 *dynamically assembling prose content*
@@ -25,48 +23,61 @@ In this source document you can see \[\[conditions]] and {{placeholders}}:
 That source document will produce different results based on the data supplied.  The table below shows possible data sets and the corresponding output documents.
 
 ```
-zdensity = 10
-zspeed = 7
-incubation = 1
+zdensity   = 10
+zspeed     =  7
+incubation =  1
 ```
 > In your local area you can expect 10 zombies per square kilometre.  In a straight-line pursuit you will need to run, and you must always anticipate dead ends and zombie ambushes.
 > If caught, a zombie bite can lead to conversion in as little as 1 day.
 
-how about this
-
-
 ```
-zdensity =    1.2
-zspeed =    3
-incubation =    6
-In your local area you can expect very few zombies.  In a straight-line pursuit you can escape at a walking pace, although you must always anticipate dead ends and zombie ambushes.
-If caught, a zombie bite can lead to conversion in as little as 10 days.
+zdensity   = 1.2
+zspeed     = 3
+incubation = 6
+```
+> In your local area you can expect very few zombies.  In a straight-line pursuit you can escape at a walking pace, although you must always anticipate dead ends and zombie ambushes.
+> If caught, a zombie bite can lead to conversion in as little as 10 days.
 
 ProseMaker transforms the source document by substituting placeholders with data values, and by including and excluding parts of the document according to specified conditions.  Each of these transformations are described in following sections.
 
 
 Placeholder substitution
-Simple substitution
-A ProseMaker source document includes placeholders wrapped in two sets of  braces or curly brackets, e.g. “This sentence includes a {{placeholder}}.”  If the data supplied to ProseMaker includes a data item named placeholder, the curly brackets and the word ‘placeholder’ will all be replaced with the value of that data item.  If there is no data item named placeholder, no substitution will be made, and the curly brackets and (nonexistent) data item name will show up in the output document.
-Substitution only occurs when the name matches exactly.  If your source document includes {{placeholder}}, and your data is a single data item named place, no substitution will be made.
-Some examples:
-source document
-data
-output
-This sentence has a {{placeholder}}.
-placeholder = word
-This sentence has a word.
-This sentence has a {{thingy}}holder.
-thingy = place
-This sentence has a placeholder.
-Unmatched {{placeholder}}s stay.
-thingy = place
-Unmatched {{placeholder}}s stay.
+------------------------
 
-Multiple round substitutions
+=== Simple substitution
+
+A ProseMaker source document includes placeholders wrapped in two sets of  braces or curly brackets, e.g. "This sentence includes a {{placeholder}}."  If the data supplied to ProseMaker includes a data item named placeholder, the curly brackets and the word 'placeholder' will all be replaced with the value of that data item.  If there is no data item named placeholder, no substitution will be made, and the curly brackets and (nonexistent) data item name will show up in the output document.
+
+Substitution only occurs when the name matches exactly.  If your source document includes {{placeholder}}, and your data is a single data item named place, no substitution will be made.
+
+Some examples:
+
+> This sentence has a {{placeholder}}.
+```
+placeholder = word
+```
+> This sentence has a word.
+
+> This sentence has a {{thingy}}holder.
+```
+thingy = place
+```
+> This sentence has a placeholder.
+
+> Unmatched {{placeholder}}s stay.
+```
+thingy = place
+```
+> Unmatched {{placeholder}}s stay.
+
+=== Multiple round substitutions
+
 You can put placeholders inside other placeholder names, so substituting a value can create another valid substitution.  ProseMaker will keep making substitutions until there are no data names that match.  This can let you pick a data item to use based on the value of another data item; for example, if your source document includes:
-Today you have to wake up at {{alarm_{{daytype}}_time}} sharp!
+
+> Today you have to wake up at {{alarm_{{daytype}}_time}} sharp!
+
 And your data include:
+```
 name
 value
 daytype
@@ -75,17 +86,26 @@ alarm_weekday_time
 6am
 alarm_weekend_time
 9am
+```
+ProseMaker will replace {{daytype}}, which means the document will contain {{alarm_weekday_time}}.  That's a valid placeholder, so ProseMaker will then replace {{alarm_weekday_time}} with the correct value.  The final output document will be:
+> Today you have to wake up at 6am sharp!
 
-ProseMaker will replace {{daytype}}, which means the document will contain {{alarm_weekday_time}}.  That’s a valid placeholder, so ProseMaker will then replace {{alarm_weekday_time}} with the correct value.  The final output document will be:
-Today you have to wake up at 6am sharp!
-If you change the value of your daytype data item to weekend, you'll get “9am” in the result.
-Substituting with transformations
+If you change the value of your daytype data item to weekend, you'll get "9am" in the result.
+
+=== Substituting with transformations
+
 Normally a placeholder will drop exactly the value of the data item into your output document.  Transformations let you change what the placeholder produces, for example by rounding off a number.  Transformations are listed after the data item name with a comma between, like this: {{data_item, transformation}}.  Some transformations are configurable, and your configuration comes after the name of the transformation.  For example you can turn some number of days into a round number of weeks with {{days, roundup 7}}, which will round days upwards to the next multiple of 7.
+
 If you ask for a transformation that ProseMaker doesn’t recognise, the entire placeholder will be left in the document unchanged, just like if you use an item name that doesn’t exist.
+
 The transformations available in ProseMaker are listed below.
-Absolute value
+
+==== Absolute value
+
 {{placeholder, absolute}} will be replaced with the absolute value of placeholder.  If placeholder is non-numeric, no replacement will occur.
-Rounding
+
+==== Rounding
+
 {{placeholder, round}}
 {{placeholder, round 0.1}}
 If placeholder is numeric, these will be replaced with the value of placeholder, rounded to the units specified, or to 1 if no units are given.  When there are two equally correct answers like {{1.5, round}} the round transformation will round toward an even result.
@@ -95,19 +115,25 @@ If placeholder is numeric, these will be replaced with the value of placeholder,
 {{placeholder, rounddown 0.1}}
 These transformations allow rounding up and down; roundup rounds away from zero, so negative numbers round “up” to a number with a larger absolute value; conversely rounddown rounds toward 0, so negative numbers round “down” to a number with a smaller absolute value.
 If placeholder is non-numeric, no replacement will occur.
-Pluralisation
+
+==== Pluralisation
+
 {{placeholder, plural}}
 {{placeholder, plural en}}
 {{placeholder, plural people person}}
 Make correct pluralisation easier.  The value if placeholder must be numeric for plural to do a substitution at all.  With no options, plural will result in nothing at all if placeholder equals 1, and a lower case ‘s’ if placeholder is any other number.
 You can add an option to change the plural ‘s’ to something else, e.g. You own {{oxen_count}} ox{{oxen_count, plural en}}.
 You can also add a second option to change the output in the singular case, for example octop{{cephalopod_count, plural i us}}.  Your source document might be more readable if you use this two-option version to supply singular and plural versions of the whole word, for example {{oxen_count}} {{oxen_count, plural oxen ox}}.
-Direction of change
+
+==== Direction of change
+
 {{placeholder, change}}
 {{placeholder, change gain}}
 {{placeholder, change gain loss}}
 {{placeholder, change "rise to" "fall to" "remain at"}}
+
 Make describing changes easier.  The value if placeholder must be numeric for change to do a substitution at all.  With no options, change will result in ‘increase’ if placeholder is more than 0, ‘decrease’ if placeholder is less than 0, and ‘change’ if placeholder equals 0.
+
 You can add up to three options to change the words used to something else.  The first option overrides the increase output; a second option will override the decrease output; and a third option will override the no-change output.  E.g. This player is a {{avg_score_with - avg_score_without, change valuable tolerated accepted}} member of the team.
 
 Chaining transformations
