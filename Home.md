@@ -16,7 +16,7 @@ For example, with a single carefully written source document, you can
 produce reports describing (in natural prose) annual variations in rainfall
 for different cities, by supplying ProseMaker with each city’s rainfall data.
 
-In this source document you can see [[conditions]] and {{placeholders}}:
+In this source document you can see \[\[conditions]] and {{placeholders}}:
 
 > In your local area you can expect [[zdensity < 2]]very few zombies[[zdensity >= 2]]{{zdensity}} zombies per square kilometre[[always]].  In a straight-line pursuit you [[zspeed > 4]]will need to run, and[[zspeed <= 4]] can escape at a walking pace, although[[always]] you must always anticipate dead ends and zombie ambushes.
 
