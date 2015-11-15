@@ -25,21 +25,13 @@ In this source document you can see \[\[conditions]] and {{placeholders}}:
 That source document will produce different results based on the data supplied.  The table below shows possible data sets and the corresponding output documents.
 
 ```
-DATA
 zdensity = 10
 zspeed = 7
 incubation = 1
 ```
-```
-RESULT
-In your local area you can expect 10 zombies per square
-kilometre.  In a straight-line pursuit you will need to
-run, and you must always anticipate dead ends and zombie
-ambushes.
+> In your local area you can expect 10 zombies per square kilometre.  In a straight-line pursuit you will need to run, and you must always anticipate dead ends and zombie ambushes.
+> If caught, a zombie bite can lead to conversion in as little as 1 day.
 
-If caught, a zombie bite can lead to conversion in as
-little as 1 day.
-```
 how about this
 
 
