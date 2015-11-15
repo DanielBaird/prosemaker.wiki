@@ -1,3 +1,5 @@
+testing rst
+
 ProseMaker
 ==========
 *dynamically assembling prose content*
@@ -5,7 +7,14 @@ ProseMaker
 Introduction
 ------------
 
-ProseMaker starts with a source document and transforms it to produce an output document.  The way the source document is transformed depends on instructions in the document itself, and also on data supplied to ProseMaker.  You can use ProseMaker to write a single source document that can be customised to a variety of situations by supplying different data.  For example, with a single carefully written source document, you can produce reports describing (in natural prose) annual variations in rainfall for different cities, by supplying ProseMaker with each city’s rainfall data.
+ProseMaker starts with a source document and transforms it to produce an
+output document.  The way the source document is transformed depends on
+instructions in the document itself, and also on data supplied to
+ProseMaker.  You can use ProseMaker to write a single source document that
+can be customised to a variety of situations by supplying different data.
+For example, with a single carefully written source document, you can
+produce reports describing (in natural prose) annual variations in rainfall
+for different cities, by supplying ProseMaker with each city’s rainfall data.
 
 In this source document you can see [[conditions]] and {{placeholders}}:
 
